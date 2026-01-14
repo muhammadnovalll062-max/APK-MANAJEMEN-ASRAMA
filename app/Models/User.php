@@ -8,7 +8,32 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
-{
+{   
+    public function role()
+    {
+        return $this->belongsTo(Role::class, 'id_role', 'id_role');
+    }
+
+    protected static function booted()
+    {
+        static::creating(function ($user) {
+            if (!$user->id_role) {
+                $user->id_role = 4; // penghuni
+            }
+        });
+    }
+
+    public function penghuni()
+    {
+        return $this->hasOne(Penghuni::class, 'id_user');
+    }
+
+    protected $casts = [
+        'password' => 'hashed',
+    ];
+
+
+
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
@@ -21,6 +46,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'id_role',
     ];
 
     /**

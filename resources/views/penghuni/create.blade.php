@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.sbadmin')
 
 @section('content')
 
@@ -21,6 +21,12 @@
         <label>Nama Lengkap</label>
         <input type="text" name="nama_lengkap" class="form-control mb-2" required>
 
+        <div class="form-group">
+            <label>Email Login Penghuni</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+
+
         <label>Jenis Kelamin</label>
         <select name="jenis_kelamin" class="form-control mb-2">
             <option value="Laki-laki">Laki-laki</option>
@@ -36,18 +42,11 @@
         <label>Tanggal Masuk</label>
         <input type="date" name="tgl_masuk" class="form-control mb-2" required>
 
-        <div class="form-group mb-3">
-            <label for="id_role">Role</label>
-            <select name="id_role" id="id_role" class="form-control" required>
-                <option value="" disabled selected>Pilih Role...</option>
-                @foreach ($roles as $role)
-                    <option value="{{ $role->id_role }}">{{ $role->nama_role }}</option>
-                @endforeach
-            </select>
-        </div>
+        
 
 
         <div class="form-group mb-3">
+            <label for="">Kamar</label>
            <select name="id_kamar" class="form-control">
             <option value="">-- Pilih Kamar --</option>
 

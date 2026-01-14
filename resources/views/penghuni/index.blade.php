@@ -1,63 +1,87 @@
-@extends('layouts.app')
+@extends('layouts.sbadmin')
 
 @section('content')
 
-<div class="card card-custom p-4">
-    <div class="d-flex justify-content-between mb-3">
-        <h4>Data Penghuni</h4>
-        <a href="{{ route('penghuni.create') }}" class="btn btn-main">+ Tambah Penghuni</a>
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Data Penghuni</h6>
+        <a href="{{ route('penghuni.create') }}" class="btn btn-sm btn-primary">
+            + Tambah Penghuni
+        </a>
     </div>
 
-    @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
+    <div class="card-body">
+    @if(session('password_default'))
+        <div class="alert alert-warning">
+            <strong>AKUN LOGIN PENGHUNI BERHASIL DIBUAT</strong><br>
+            Email: <b>{{ session('email_login') }}</b><br>
+            Password Default: <b>{{ session('password_default') }}</b><br>
+            <small class="text-danger">
+                ⚠️ Harap catat! Password ini hanya ditampilkan sekali.
+            </small>
+        </div>
     @endif
 
-    <table class="table table-dark">
-        <thead>
-            <tr>
-                <th>Nama</th>
-                <th>Jenis Kelamin</th>
-                <th>Asal Daerah</th>
-                <th>No HP</th>
-                <th>Tgl Masuk</th>
-                <th>Role</th>
-                <th>Kamar</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($data as $p)
-            <tr>
-                <td>{{ $p->nama_lengkap }}</td>
-                <td>{{ $p->jenis_kelamin }}</td>
-                <td>{{ $p->asal_daerah }}</td>
-                <td>{{ $p->no_hp }}</td>
-                <td>{{ $p->tanggal_masuk }}</td>
-                <td><span class="role-badge">{{ $p->role->nama_role }}</span></td>
-                <td>{{ $p->kamar->nama_kamar }}</td>
-                <td>
-                    <!-- Tombol Edit -->
-                    <a href="{{ route('penghuni.edit', $p->id_penghuni) }}" 
-                    class="btn btn-warning btn-sm">
-                        Edit
-                    </a>
+        <!-- WAJIB -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-sm w-100" id="dataTable">
+                <thead class="thead-light">
+                    <tr class="text-center">
+                        <th>Nama</th>
+                        <th>Jenis Kelamin</th>
+                        <th>Asal Daerah</th>
+                        <th>No HP</th>
+                        <th>Tanggal Masuk</th>
+                        <!-- <th>Role</th> -->
+                        <th>Kamar</th>
+                        <th width="120">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($data as $item)
+                        <tr>
+                            <td>{{ $item->nama_lengkap }}</td>
+                            <td>{{ $item->jenis_kelamin }}</td>
+                            <td>{{ $item->asal_daerah }}</td>
+                            <td>{{ $item->no_hp }}</td>
+                            <td class="text-center">
+                                {{ $item->tgl_masuk?->format('d-m-Y') ?? '-' }}
+                            </td>
+                            <!-- <td>{{ $item->role->nama_role ?? '-' }}</td> -->
+                            <td>{{ $item->kamar->nama_kamar ?? '-' }}</td>
+                            <td class="text-center">
+                                <a href="{{ route('penghuni.edit', $item->id_penghuni) }}"
+                                   class="btn btn-warning btn-sm mb-1">Edit</a>
 
-                    <!-- Tombol Hapus -->
-                    <form action="{{ route('penghuni.destroy', $p->id_penghuni) }}" 
-                        method="POST" 
-                        style="display:inline;">
-                        @csrf
-                        @method('DELETE')
-                        <button class="btn btn-danger btn-sm" onclick="return confirm('Yakin ingin menghapus data ini?')">
-                            Hapus
-                        </button>
-                    </form>
-                </td>
+                                <form action="{{ route('penghuni.destroy', $item->id_penghuni) }}"
+                                      method="POST" class="d-inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Yakin hapus data?')">
+                                        Hapus
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
 
-            </tr>
-            @endforeach
-        </tbody>
-    </table>
+        </div>
+    </div>
 </div>
 
-@endsection
+@endsection 
+
+@push('scripts')
+<script>
+    $(document).ready(function () {
+        $('#dataTable').DataTable({
+            responsive: true,
+            autoWidth: false
+        });
+    });
+</script>
+@endpush
+

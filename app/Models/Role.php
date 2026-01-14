@@ -17,4 +17,11 @@ class Role extends Model
     {
         return $this->hasMany(Penghuni::class, 'id_role', 'id_role');
     }
+
+    // protected $primaryKey = 'id_role';
+
+    public function users()
+    {
+        return $this->hasMany(User::class, 'id_role', 'id_role');
+    }
 }

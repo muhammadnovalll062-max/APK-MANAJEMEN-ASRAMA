@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.sbadmin')
 
 @section('content')
 
@@ -36,19 +36,6 @@
 
         <label>Tanggal Masuk</label>
         <input type="date" name="tgl_masuk" value="{{ $penghuni->tgl_masuk }}" class="form-control mb-2">
-
-        <div class="form-group mb-3">
-            <label for="id_role">Role</label>
-            <select name="id_role" id="id_role" class="form-control" required>
-                @foreach ($roles as $role)
-                    <option value="{{ $role->id_role }}"
-                        {{ $penghuni->id_role == $role->id_role ? 'selected' : '' }}>
-                        {{ $role->nama_role }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
-
 
         <div class="form-group mb-3">
             <label for="id_kamar" class="form-label">Pilih Kamar</label>

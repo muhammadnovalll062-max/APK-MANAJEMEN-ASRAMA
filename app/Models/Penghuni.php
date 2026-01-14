@@ -20,6 +20,10 @@ class Penghuni extends Model
         'id_kamar'
     ];
 
+    protected $casts = [
+        'tgl_masuk' => 'date',
+    ];
+
     public function role()
     {
         return $this->belongsTo(Role::class, 'id_role', 'id_role');
@@ -28,6 +32,11 @@ class Penghuni extends Model
     public function kamar()
     {
         return $this->belongsTo(Kamar::class, 'id_kamar', 'id_kamar');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'id_user');
     }
 
 }
